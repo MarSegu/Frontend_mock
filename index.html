@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Autenticación</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h1>Iniciar Sesión</h1>
+            
+            <!-- Campos de correo y contraseña (decorativos) -->
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" disabled>
+                </div>
+                
+                <p class="login-info">El inicio de sesión se realiza únicamente con Google</p>
+            </form>
+            
+            <!-- Mensaje de error -->
+            <div id="error-message" class="error-message hidden"></div>
+            
+            <!-- Botón de Google -->
+            <div class="google-login">
+                <div id="g_id_onload"
+                     data-client_id="1013321169934-s9bqqiuqh2ct0cgugjn1p824l0pcsbmd.apps.googleusercontent.com"
+                     data-callback="handleCredentialResponse">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="sign_in_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
